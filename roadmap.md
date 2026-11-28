@@ -21,3 +21,4 @@
 - [x] Tirar o selo "Aula grátis" da capa do Módulo Introdutório.
 - [x] Alinhar o texto de abertura: nome do professor inteiro na mesma linha e quebras equilibradas.
 - [x] Adicionar os 2 vídeos acima dos cartões de depoimentos, em carrossel com setas, e conferir no computador e no celular.
+- [x] Ligar os 2 botões da abertura: "me preparar com o Prof. Sindkrei" vai para a seção dele e "Conhecer a mentoria" vai para a seção sobre a mentoria.
