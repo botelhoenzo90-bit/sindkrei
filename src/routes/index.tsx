@@ -4,7 +4,7 @@ import landingCss from "../landing.css?url";
 import {
   ArrowRight, Award, BookOpen, Check, ChevronDown, ChevronLeft,
   ChevronRight, FileCheck2, Headphones, MessageCircle, ShieldCheck,
-  Sparkles, Video, BookMarked, ClipboardCheck, Layers3, TrendingUp, Instagram, Youtube
+  Sparkles, Video, BookMarked, ClipboardCheck, Layers3, TrendingUp, Instagram, Youtube, Copy
 } from "lucide-react";
 import jaquelinePhoto from "@/assets/testimonials/jaqueline.png.asset.json";
 import sueliPhoto from "@/assets/testimonials/sueli.png.asset.json";
@@ -137,6 +137,13 @@ function SectionTitle({ eyebrow, title, text, light = false }: { eyebrow: string
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeVideo, setActiveVideo] = useState(0);
+  const [couponCopied, setCouponCopied] = useState(false);
+  const copyCoupon = () => {
+    navigator.clipboard?.writeText("PAGVISTA").then(() => {
+      setCouponCopied(true);
+      setTimeout(() => setCouponCopied(false), 2200);
+    }).catch(() => setCouponCopied(false));
+  };
   const navLinks = [["A mentoria", "#mentoria"], ["Conteúdo", "#conteudo"], ["Diferenciais", "#diferenciais"], ["Avaliações", "#avaliacoes"], ["Garantia", "#garantia"]];
   const currentVideo = videoTestimonials[activeVideo]!;
 
@@ -212,7 +219,7 @@ function Index() {
         <div className="testimonial-carousel"><div className="testimonial-track">{[0,1].map((copy)=><div className="testimonial-group" key={copy} aria-hidden={copy===1}>{testimonials.map(([name,review],i)=><article className="testimonial-card" key={`${copy}-${name}`}><div className="testimonial-stars">★★★★★</div><p className="testimonial-review">“{review}”</p><div className="testimonial-author"><div className="testimonial-photo-placeholder"><img className="testimonial-photo" src={testimonialPhotos[i]} alt={`Foto de ${name}`} loading="lazy" /></div><div className="testimonial-author-name"><strong>{name}</strong><small>Aluna da mentoria</small></div></div></article>)}</div>)}</div></div><div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div>
       </div></section>
 
-      <section className="offer" id="garantia"><div className="container"><div className="offer-card"><div className="offer-head"><span className="eyebrow">Sua próxima etapa começa aqui</span><h2>Uma preparação completa para estudar com método, praticar e evoluir.</h2><p>Veja o que faz parte da Mentoria 2ª Fase OAB – Direito do Trabalho.</p></div><div className="pricing-panel"><div className="pricing-main"><span className="pricing-label">INVESTIMENTO NA MENTORIA</span><strong>R$ 997,80</strong><small>em até 6x de R$ 166,30 no cartão</small></div><div className="pricing-discounts"><div><span>Ex-aluno</span><strong>30% OFF</strong><small>R$ 698,46</small></div><div><span>Pagamento à vista</span><strong>20% OFF</strong><small>R$ 798,24</small></div></div></div><div className="offer-grid">
+      <section className="offer" id="garantia"><div className="container"><div className="offer-card"><div className="offer-head"><span className="eyebrow">Sua próxima etapa começa aqui</span><h2>Uma preparação completa para estudar com método, praticar e evoluir.</h2><p>Veja o que faz parte da Mentoria 2ª Fase OAB – Direito do Trabalho.</p></div><div className="pricing-panel"><div className="pricing-main"><span className="pricing-label">INVESTIMENTO NA MENTORIA</span><strong>R$ 997,80</strong><small>em até 6x de R$ 166,30 no cartão</small></div><div className="pricing-discounts"><div><span>Ex-aluno</span><strong>30% OFF</strong><small>R$ 698,46</small></div><div><span>Pagamento à vista</span><strong>20% OFF</strong><small>R$ 798,24</small><button type="button" className="pricing-coupon" onClick={copyCoupon} aria-label="Copiar cupom PAGVISTA"><Copy size={13}/>{couponCopied ? "Cupom copiado!" : "Cupom PAGVISTA"}</button></div></div></div><div className="offer-grid">
         {["Aula inaugural gratuita","14 módulos de aulas + módulo extra","5 aulas bônus no módulo extra","Roteiros de aula exclusivos","Lives semanais para dúvidas e direcionamento","3 simulados com correção individualizada","Acervo de peças práticas e questões subjetivas","Mapas mentais, resumos e súmulas trabalhistas","Suporte personalizado durante a preparação"].map(t=><div className="offer-line" key={t}><Check size={18}/>{t}</div>)}
       </div><div className="offer-bottom"><a className="btn btn-primary" href={checkout} target="_blank" rel="noopener noreferrer">Quero entrar para a mentoria <ArrowRight size={17}/></a></div></div><div className="guarantee guarantee-outside"><ShieldCheck size={30}/><div><b>Garantia de 7 dias</b><small>A contratação conta com garantia de 7 dias. Consulte as condições e o procedimento para solicitação no momento da inscrição.</small></div></div></div></section>
 

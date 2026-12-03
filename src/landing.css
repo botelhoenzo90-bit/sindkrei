@@ -1281,3 +1281,11 @@
   .site-shell .video-testimonial-frame{animation:none}
   .site-shell .video-testimonial-arrow,.site-shell .video-testimonial-dots button{transition:none}
 }
+
+/* Cupom da oferta */
+.site-shell .pricing-coupon{margin-top:11px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px dashed #b4708c;border-radius:11px;background:#fbf3f6;color:#7b3153;font:800 12px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:.18s}
+.site-shell .pricing-coupon:hover{background:#7b3153;border-color:#7b3153;color:#fff}
+.site-shell .pricing-coupon svg{flex:0 0 13px}
+@media(max-width:680px){
+  .site-shell .pricing-coupon{padding:8px 8px;font-size:10px;letter-spacing:.03em;gap:5px}
+}
